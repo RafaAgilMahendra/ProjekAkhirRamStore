@@ -1,0 +1,34 @@
+PERBAIKAN INTEGRASI TESTIMONI RAMSTORE
+
+File:
+- testimoni.php: validasi input, rating wajib dipilih, INSERT prepared statement, dan SELECT data publik.
+- admin.php: SELECT testimoni menggunakan tabel testimonials yang sama dan penanganan error yang lebih aman.
+- testimoni.js: filter kategori, pesan kategori kosong, dan navigasi menu.
+
+PENTING:
+1. Backup file lama sebelum mengganti.
+2. Salin ketiga file ke folder proyek RamStore sesuai struktur folder asal.
+3. File koneksi.php tidak disertakan karena belum diunggah. Pastikan koneksi.php memilih database ramstore_db, membuat objek MySQLi bernama $conn, dan mengaktifkan charset utf8mb4.
+4. Pastikan tabel testimonials memiliki kolom:
+   id (AUTO_INCREMENT), customer_name, category, rating, message, created_at (DEFAULT CURRENT_TIMESTAMP).
+5. Setelah mengganti file, buka testimoni.php, kirim testimoni percobaan, lalu periksa phpMyAdmin pada database ramstore_db > tabel testimonials. Kemudian buka admin.php dan pilih menu Testimoni.
+6. Pastikan URL yang dibuka berasal dari folder proyek yang sama (misalnya localhost/nyobahome/), bukan salinan folder lain.
+
+Catatan: rating sekarang wajib dipilih dari 1 sampai 5. Menu Users di admin.php dapat mengubah username, email, dan role, serta menghapus akun. Password tidak diubah melalui menu ini; akun admin yang sedang login dan admin terakhir dilindungi.
+
+LOGIN ADMIN RAMSTORE
+1. Pastikan MySQL XAMPP aktif dan koneksi.php mengarah ke database ramstore_db.
+2. Tabel users perlu memiliki kolom id, username, email, password_hash, role, dan
+   created_at. Kolom email sebaiknya UNIQUE; password_hash menyimpan hash dari
+   password_hash().
+3. Buat akun melalui Registrasi di login.php. Pendaftaran selalu membuat role customer.
+4. Di phpMyAdmin, pilih database ramstore_db lalu jalankan query berikut untuk akun
+   yang memang akan diberi hak admin:
+
+   UPDATE users SET role = 'admin' WHERE email = 'email-admin@example.com';
+
+5. Login kembali melalui login.php. Hanya akun dengan role admin yang dapat membuka
+   admin.php; pengguna lain akan ditolak, termasuk jika membuka URL dashboard langsung.
+
+Jangan menyimpan password biasa. Jika tabel users belum ada, buat kolom password_hash
+dengan tipe VARCHAR(255).
